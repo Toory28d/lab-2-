@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Electronic Shop Items</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .item-card {
+            background-color: #e0f0f5;
+            border-radius: 70px;
+            padding: 55px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .item-card h2 {
+            color: #1e90ff;
+            margin: 0 0 10px;
+            font-size: 1.5em;
+        }
+        .item-card p {
+            color: #555;
+            margin: 5px 0;
+        }
+        .item-card .price {
+            color: #32cd32;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .item-card button {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .item-card button:hover {
+            background-color: #228b22;
+        }
+    </style>
+</head>
+<body>
+<h1>Electronic shop items</h1>
+<div class="item-grid">
+    <div th:each="item : ${items}" class="item-card">
+        <h2 th:text="${item.name}"></h2>
+        <p th:text="${item.description}"></p>
+        <p class="price" th:text="'$ ' + ${item.price}"></p>
+        <button>DETAILS</button>
+    </div>
+</div>
+</body>
+</html>
